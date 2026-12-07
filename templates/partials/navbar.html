@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('index') }}"><i class="fa-solid fa-graduation-cap me-2"></i>PortofolioGua</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            {% set menu = [
+                ("index", "fa-house", "Home"),
+                ("admin_dashboard", "fa-gauge", "Dashboard Admin")
+            ] %}
+            <ul class="navbar-nav align-items-center">
+                {% for endpoint, icon, label in menu %}
+                <li class="nav-item">
+                    <a class="nav-link {{ 'active' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}">
+                        <i class="fa-solid {{ icon }} me-1"></i> {{ label }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transkrip Nilai Mata Kuliah</h2>
+<p>Login sebagai: <strong>{{ nama }}</strong> | Role: <span id="userRole">{{ role }}</span></p>
+
+<div>
+  <input type="text" id="inputCariMK" placeholder="Cari mata kuliah...">
+  <button type="button" id="btnFilterA">Filter Nilai A</button>
+  <button type="button" id="btnResetFilter">Reset</button>
+</div>
+<br>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Kode</th>
+      <th>Mata Kuliah</th>
+      <th>SKS</th>
+      <th>Nilai Angka</th>
+      <th>Nilai Huruf</th>
+    </tr>
+  </thead>
+  <tbody id="tabelNilai"></tbody>
+</table>
+<br>
+
+<p>
+  Total SKS: <strong id="totalSKS">0</strong> |
+  Rata-rata Nilai Angka: <strong id="totalNilaiAngka">0</strong>
+</p>
+
+{% if role == "admin" %}
+<hr>
+<h3>Ubah Nilai Mata Kuliah (Khusus Admin)</h3>
+<form id="formUbahNilai">
+  <div>
+    <label for="selectMK">Pilih Mata Kuliah:</label><br>
+    <select id="selectMK"></select>
+  </div>
+  <br>
+  <div>
+    <label for="inputNilaiAngka">Nilai Angka (0-100):</label><br>
+    <input type="number" id="inputNilaiAngka" min="0" max="100" required>
+  </div>
+  <br>
+  <div>
+    <label for="selectNilaiHuruf">Nilai Huruf:</label><br>
+    <select id="selectNilaiHuruf">
+      <option value="A">A</option>
+      <option value="AB">AB</option>
+      <option value="B">B</option>
+      <option value="BC">BC</option>
+      <option value="C">C</option>
+      <option value="D">D</option>
+      <option value="E">E</option>
+    </select>
+  </div>
+  <br>
+  <button type="submit">Simpan Perubahan</button>
+</form>
+<p id="pesanForm"></p>
+{% else %}
+<p><em>Mode baca saja (Role: {{ role }}). Hanya admin yang dapat mengubah nilai.</em></p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

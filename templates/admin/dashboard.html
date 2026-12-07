@@ -1,0 +1,134 @@
+{% extends "admin/base_admin.html" %}
+
+{% block judul %}Dashboard Admin{% endblock %}
+
+{% block admin_content %}
+<div class="row g-3 mb-4">
+    {% for s in statistik %}
+    <div class="col-md-4">
+        <div class="card text-bg-{{ s.warna }} h-100 border-0 rounded-3">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ s.nilai }}</h3>
+                <p class="mb-0">{{ s.label }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Form 2: Form Tambah Mata Kuliah (Flask-WTF) -->
+<div class="card bg-light border-0 p-4 mb-4 rounded-3">
+    <h5 class="fw-bold mb-3"><i class="fa-solid fa-plus-circle me-2"></i>Tambah Data Mata Kuliah</h5>
+    <form method="POST" action="{{ url_for('admin_dashboard') }}" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="row g-3">
+            <div class="col-md-3">
+                {{ form.kode.label(class="form-label fw-semibold") }}
+                {{ form.kode(class="form-control" + (" is-invalid" if form.kode.errors else ""), placeholder="Contoh: 14823401") }}
+                {% for err in form.kode.errors %}
+                    <div class="invalid-feedback">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.nama.label(class="form-label fw-semibold") }}
+                {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else ""), placeholder="Nama Mata Kuliah") }}
+                {% for err in form.nama.errors %}
+                    <div class="invalid-feedback">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-2">
+                {{ form.sks.label(class="form-label fw-semibold") }}
+                {{ form.sks(class="form-control" + (" is-invalid" if form.sks.errors else ""), placeholder="1-6") }}
+                {% for err in form.sks.errors %}
+                    <div class="invalid-feedback">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-2">
+                {{ form.nilai_angka.label(class="form-label fw-semibold") }}
+                {{ form.nilai_angka(class="form-control" + (" is-invalid" if form.nilai_angka.errors else ""), placeholder="0-24") }}
+                {% for err in form.nilai_angka.errors %}
+                    <div class="invalid-feedback">{{ err }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-1">
+                {{ form.nilai_huruf.label(class="form-label fw-semibold") }}
+                {{ form.nilai_huruf(class="form-select" + (" is-invalid" if form.nilai_huruf.errors else "")) }}
+                {% for err in form.nilai_huruf.errors %}
+                    <div class="invalid-feedback">{{ err }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mt-3">
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+
+<!-- Tabel Daftar Mata Kuliah -->
+<h5 class="fw-bold mb-3">Daftar Mata Kuliah</h5>
+<div class="table-responsive mb-4">
+    <table class="table table-hover table-bordered table-custom align-middle mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Kode MK</th>
+                <th>Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Nilai Angka</th>
+                <th>Nilai Huruf</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in matkul %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ m.kode }}</td>
+                <td class="text-start">{{ m.nama }}</td>
+                <td>{{ m.sks }}</td>
+                <td>{{ m.nilai_angka }}</td>
+                <td><strong>{{ m.nilai_huruf }}</strong></td>
+                <td>{{ m.status if m.sks > 0 else "Habis" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Tabel Pesan Kontak Masuk -->
+<h5 class="fw-bold mb-3">Pesan Kontak Masuk</h5>
+<div class="table-responsive">
+    <table class="table table-bordered table-custom align-middle mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Subjek</th>
+                <th>Pesan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in pesan_kontak %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ p.nama }}</td>
+                <td>{{ p.email }}</td>
+                <td>{{ p.subjek }}</td>
+                <td class="text-start">{{ p.pesan }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-muted">Belum ada pesan masuk dari form publik.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
